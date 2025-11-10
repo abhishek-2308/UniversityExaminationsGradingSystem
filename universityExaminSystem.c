@@ -4,7 +4,7 @@
 #define MAX_STUDENTS 100
 #define SUBJECTS 5
 
-// too calucle the grade
+
 char calculateGrade(float percentage) {
     if (percentage >= 90) return 'A';
     else if (percentage >= 80) return 'B';
@@ -13,7 +13,7 @@ char calculateGrade(float percentage) {
     else return 'F';
 }
 
-// reesult display
+
 void displayResults(int count, char name[][50], int roll[], int marks[][SUBJECTS],
                     int total[], float percentage[], char grade[], char status[][10]) {
     if (count == 0) {
@@ -45,7 +45,7 @@ void displayResults(int count, char name[][50], int roll[], int marks[][SUBJECTS
 
     printf("--------------------------------------------------------------------\n");
 
-    // Summary section
+  
     int passCount = 0, failCount = 0;
     for (int i = 0; i < count; i++) {
         if (strcmp(status[i], "Pass") == 0)
@@ -81,7 +81,7 @@ int main() {
         scanf("%d", &choice);
 
         if (choice == 1) {
-            // Add student record
+           
             printf("\nEnter name of student: ");
             scanf(" %[^\n]s", name[count]);
 
