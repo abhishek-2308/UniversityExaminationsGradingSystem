@@ -1,10 +1,11 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
-#define MAX_STUDENTS 100
+// #define MAX_STUDENTS 100
 #define SUBJECTS 5
 
-
+// too calucle the grade
 char calculateGrade(float percentage) {
     if (percentage >= 90) return 'A';
     else if (percentage >= 80) return 'B';
@@ -13,15 +14,17 @@ char calculateGrade(float percentage) {
     else return 'F';
 }
 
-
-void displayResults(int count, char name[][50], int roll[], int marks[][SUBJECTS],
-                    int total[], float percentage[], char grade[], char status[][10]) {
-    if (count == 0) {
+// reesult display
+// void displayResults(int count, char name[][50], int roll[], int marks[][SUBJECTS],
+//                     int total[], float percentage[], char grade[], char status[][10]) {
+void displayResults(int count, char **name, int *roll, int **marks,
+                    int *total, float *percentage, char *grade, char **status) {   
+if (count == 0) {
         printf("\nNo records available to display!\n");
         return;
     }
 
-    printf("\n====================================================================\n");
+    printf("\n=====================================================================\n");
     printf("                   UNIVERSITY EXAMINATION RESULTS                   \n");
     printf("====================================================================\n");
     printf("Name\t\tRoll\tTotal\tPercent\tGrade\tStatus\tFailed Subjects\n");
@@ -45,7 +48,7 @@ void displayResults(int count, char name[][50], int roll[], int marks[][SUBJECTS
 
     printf("--------------------------------------------------------------------\n");
 
-  
+    // Summary section
     int passCount = 0, failCount = 0;
     for (int i = 0; i < count; i++) {
         if (strcmp(status[i], "Pass") == 0)
@@ -58,15 +61,22 @@ void displayResults(int count, char name[][50], int roll[], int marks[][SUBJECTS
     printf("Passed: %d\tFailed: %d\n", passCount, failCount);
     printf("====================================================================\n");
 }
-
+//Making it Dynamically....
 int main() {
-    char name[MAX_STUDENTS][50];
-    int roll[MAX_STUDENTS];
-    int marks[MAX_STUDENTS][SUBJECTS];
-    int total[MAX_STUDENTS];
-    float percentage[MAX_STUDENTS];
-    char grade[MAX_STUDENTS];
-    char status[MAX_STUDENTS][10];
+    // char name[MAX_STUDENTS][50];
+    char **name= NULL;
+    // int roll[MAX_STUDENTS];
+    int *roll= NULL;
+    // int marks[MAX_STUDENTS][SUBJECTS];
+    int **marks= NULL;
+    // int total[MAX_STUDENTS];
+    int *total= NULL;
+    // float percentage[MAX_STUDENTS];
+    float *percentage= NULL;
+    // char grade[MAX_STUDENTS];
+    // char status[MAX_STUDENTS][10];
+    char *grade= NULL;
+    char **status= NULL;
     int count = 0; // total students added
     int choice;
 
@@ -81,7 +91,24 @@ int main() {
         scanf("%d", &choice);
 
         if (choice == 1) {
-           
+
+
+            name = realloc(name, (count + 1) * sizeof(char *));
+            name[count] = malloc(50 * sizeof(char));
+
+            roll = realloc(roll, (count + 1) * sizeof(int));
+
+            marks = realloc(marks, (count + 1) * sizeof(int *));
+            marks[count] = malloc(SUBJECTS * sizeof(int));
+
+            total = realloc(total, (count + 1) * sizeof(int));
+            percentage = realloc(percentage, (count + 1) * sizeof(float));
+            grade = realloc(grade, (count + 1) * sizeof(char));
+
+            status = realloc(status, (count + 1) * sizeof(char *));
+            status[count] = malloc(10 * sizeof(char));
+
+            // Add student record
             printf("\nEnter name of student: ");
             scanf(" %[^\n]s", name[count]);
 
